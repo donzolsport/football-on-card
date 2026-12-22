@@ -45,7 +45,7 @@ jobs:
 
   ios:
     name: Build iOS App (SPM)
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
