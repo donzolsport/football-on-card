@@ -1,0 +1,27 @@
+{
+  "name": "football-on-card",
+  "version": "1.0.0",
+  "description": "Football on Card - Colour & category matching football trivia card game",
+  "private": true,
+  "scripts": {
+    "sync": "npx cap sync",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios",
+    "build:android": "npx cap sync android && cd android && JAVA_HOME=/Users/dwinoviyanti/Library/Android/jdk-21/Contents/Home ANDROID_HOME=/Users/dwinoviyanti/Library/Android/sdk ./gradlew assembleDebug --no-daemon && cp app/build/outputs/apk/debug/app-debug.apk ../dist/Football-on-Card.apk",
+    "assets": "npx @capacitor/assets generate"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/haptics": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor/splash-screen": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0",
+    "@supabase/supabase-js": "^2.49.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0"
+  }
+}

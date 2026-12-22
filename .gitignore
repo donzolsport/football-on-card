@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# Older archive HTML drafts (keep repo strictly 14-category pure version)
+football-on-card-original.html
+football-on-card-safe.html
+football-on-card-pure.html
+
+# Android build outputs & local machine config
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+*.jks
+*.keystore
+
+# iOS build outputs
+ios/build/
+ios/App/build/
+ios/App/DerivedData/
+*.xcarchive
+*.ipa
