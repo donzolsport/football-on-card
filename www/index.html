@@ -159,8 +159,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #pen header{width:100%;background:var(--navy);border-bottom:3px solid var(--gold);display:flex;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;flex:none}
 #pen header h2{font:900 26px/1 var(--head);margin:0;flex:1}
 #pen header .purse{position:static;background:#ffffff1c}
-.pen-wrap{width:100%;max-width:560px;flex:1;display:flex;flex-direction:column;align-items:center;padding:12px 14px calc(20px + env(safe-area-inset-bottom,0px));gap:12px}
-.pen-board{width:100%;background:#0b1f5ce6;border:2px solid #ffffff26;border-radius:16px;padding:10px 14px;display:grid;gap:7px}
+.pen-wrap{width:100%;max-width:560px;flex:1;display:flex;flex-direction:column;align-items:center;padding:10px 14px calc(16px + env(safe-area-inset-bottom,0px));gap:8px}
+.pen-board{width:100%;background:#0b1f5ce6;border:2px solid #ffffff26;border-radius:14px;padding:8px 12px;display:grid;gap:6px}
 .pen-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pen-side{font:800 17px/1 var(--head);min-width:74px;letter-spacing:.5px}
 .pen-dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
@@ -168,14 +168,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .pdot.g{background:#22c55e;border-color:#fff;color:#082012}
 .pdot.m{background:#e11d48;border-color:#fff;color:#fff}
 .pen-num{font:900 24px/1 var(--head);min-width:26px;text-align:right;color:var(--gold)}
-.pen-meta{display:flex;align-items:center;justify-content:space-between;width:100%;font:800 19px/1 var(--head);padding:0 2px}
-.pen-goal{width:100%;border-radius:18px;border:5px solid #fff;border-bottom:0;background:radial-gradient(circle at 50% 35%,#1a4b2d,#0d2e1b 75%),repeating-linear-gradient(45deg,#ffffff14 0 2px,transparent 2px 16px),repeating-linear-gradient(-45deg,#ffffff14 0 2px,transparent 2px 16px);padding:18px 14px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:inset 0 8px 24px #0006,0 6px 14px #0005}
-.pen-goal .card{--w:min(56vw,224px)}
+.pen-meta{display:flex;align-items:center;justify-content:space-between;width:100%;font:800 18px/1 var(--head);padding:0 2px}
+.pen-stage-wrap{width:100%;border-radius:16px;overflow:hidden;border:2.5px solid #ffffff44;box-shadow:0 6px 16px #0006;background:#071436}
+#penStage{display:block;width:100%;height:clamp(146px,22dvh,184px)}
+.pen-card-row{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 0}
+.pen-card-row .card{--w:min(44vw,166px)}
 .pen-timer{width:100%;display:flex;align-items:center;gap:8px}
-.pen-fb{min-height:28px;font:900 22px/1.1 var(--head);text-align:center;text-shadow:0 2px 4px #0009}
+.pen-fb{min-height:24px;font:900 20px/1.1 var(--head);text-align:center;text-shadow:0 2px 4px #0009}
 .pen-fb.ok{color:#86efac}.pen-fb.no{color:#fda4af}.pen-fb.top{color:var(--gold)}
-.pen-opts{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
-.pen-opt{min-height:66px;border-radius:14px;background:#fff;color:var(--ink);font:800 clamp(15px,4vw,19.5px)/1.12 var(--head);padding:8px 10px;box-shadow:0 4px 0 #0b3d1a;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:break-word;text-wrap:balance;transition:transform .1s,background .15s}
+.pen-opts{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.pen-opt{min-height:58px;border-radius:14px;background:#fff;color:var(--ink);font:800 clamp(14.5px,3.9vw,19px)/1.12 var(--head);padding:6px 8px;box-shadow:0 4px 0 #0b3d1a;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:break-word;text-wrap:balance;transition:transform .1s,background .15s}
 .pen-opt:active{transform:translateY(3px);box-shadow:0 1px 0 #0b3d1a}
 .pen-opt.right{background:#22c55e;color:#fff;box-shadow:0 4px 0 #14532d}
 .pen-opt.wrong{background:#e11d48;color:#fff;box-shadow:0 4px 0 #881337}
@@ -239,7 +241,8 @@ summary{min-height:44px;line-height:44px;font-weight:700;cursor:pointer}
     <div class="pen-board" id="penBoard"></div>
     <div class="pen-meta"><span id="penRound"></span><span id="penSec" style="color:var(--gold)">4.5s</span></div>
     <div class="pen-timer"><div class="btrack"><div class="bfill" id="penFill"></div></div></div>
-    <div class="pen-goal"><div id="penCard"></div><div class="pen-fb" id="penFb"></div></div>
+    <div class="pen-stage-wrap"><canvas id="penStage" aria-label="Penalty stadium view"></canvas></div>
+    <div class="pen-card-row"><div id="penCard"></div><div class="pen-fb" id="penFb"></div></div>
     <div class="pen-opts" id="penOpts"></div>
   </div>
 </section>
@@ -251,6 +254,7 @@ summary{min-height:44px;line-height:44px;font-weight:700;cursor:pointer}
 <script src="./room-adapter.js"></script>
 <script src="./i18n.js"></script>
 <script src="./jerseys.js"></script>
+<script src="./penalty-canvas.js"></script>
 <script>
 {
 /* ====== CATEGORIES: add or change words here (at least 8 per category) ====== */
@@ -528,9 +532,9 @@ async function selesai(){simpan=null;const s=sesi,r=peringkat(G),pos=r.findIndex
   tanya(b=>{b.innerHTML=`<img alt="" src="${menang?GB.juara:pos==3?GB.sedih:GB.siap}"><h2></h2>${atas}${dapat?`<p class="goal"><span class="coin">${esc(T("coinsPlus",dapat))}</span></p>`:""}`;b.querySelector("h2").textContent=judul;papan(b,r);
     const row=document.createElement("div");row.className="row";aksi.forEach(([t,f,tetap],i)=>row.append(tombol(t,e=>{if(!tetap)tutupTanya();f(e)},i)));b.append(row);kataKata(b)})}
 
-/* ====== PENALTY SHOOTOUT (COMPETITIVE 5-KICK DUEL) ====== */
-let penRaf=0,penActive=false,penTimerDone=null;
-function penStop(){penActive=false;if(penRaf){cancelAnimationFrame(penRaf);penRaf=0}penTimerDone=null}
+/* ====== PENALTY SHOOTOUT (COMPETITIVE 5-KICK DUEL + 2D STADIUM) ====== */
+let penRaf=0,penActive=false,penTimerDone=null,penStage=null;
+function penStop(){penActive=false;if(penRaf){cancelAnimationFrame(penRaf);penRaf=0}penTimerDone=null;penStage?.stop?.()}
 function layarPenalti(){
   berhenti();
   layar(T("penHeader"),e=>{
@@ -547,6 +551,8 @@ async function mulaiPenalti(penCats){
   $("#pen").hidden=false;
   $("#penTitle").textContent=T("penHeader");
   tambahKoin(0);
+  if(!penStage&&window.FOCPenaltyCanvas)penStage=window.FOCPenaltyCanvas.create($("#penStage"));
+  penStage?.start();
 
   // Build non-repeating word pool from the 4 categories
   const pool=[];
@@ -594,6 +600,7 @@ async function mulaiPenalti(penCats){
     round++;
     const limitMs=round>5?3500:4500;
     const item=pool.pop()||pick(penCats.flatMap((cat,ci)=>KATEGORI[cat].split(",").map(w=>({t:w,k:cat,w:ci%6}))));
+    penStage?.resetIdle();
     $("#penRound").textContent=T("penRound",round);
     $("#penFb").className="pen-fb";
     $("#penFb").textContent=T("penPrompt");
@@ -626,16 +633,19 @@ async function mulaiPenalti(penCats){
       youRes.push(1);youScore++;
       const isTop=ans.elapsed<=2200;
       if(isTop)topBins++;
+      penStage?.playKick(isTop?"topbins":"goal");
       B.gol();
       fb.className="pen-fb "+(isTop?"top":"ok");
       fb.textContent=isTop?T("penTopBins"):T("penGoal");
     }else{
-      youRes.push(0);B.salah();
+      youRes.push(0);
+      penStage?.playKick("saved");
+      B.salah();
       fb.className="pen-fb no";
       fb.textContent=`${ans.timeout?T("penTimeOut"):T("penSaved")} · ${T("penCorrectWas",CAT(item.k))}`;
     }
     drawBoard();
-    await new Promise(r=>setTimeout(r,850));
+    await new Promise(r=>setTimeout(r,1000));
     if(!penActive||mySesi!=sesi)return;
 
     // Early clinch check in regular 5 rounds before CPU kicks
@@ -643,15 +653,19 @@ async function mulaiPenalti(penCats){
     if(round<=5&&cpuScore>youScore+remYou){break}
     if(round<=5&&youScore>cpuScore+remCpuBefore){break}
 
-    // AI Opponent kick
+    // AI Opponent kick with live visual!
     const aiScores=Math.random()<(round>5?0.74:0.70);
+    penStage?.resetIdle();
+    await new Promise(r=>setTimeout(r,180));
+    if(!penActive||mySesi!=sesi)return;
+    penStage?.playKick(aiScores?"cpu_goal":"cpu_miss");
     cpuRes.push(aiScores?1:0);
     if(aiScores)cpuScore++;
     fb.className="pen-fb "+(aiScores?"no":"ok");
     fb.textContent=aiScores?T("penCpuScored"):T("penCpuMissed");
     aiScores?B.ambil():B.koin();
     drawBoard();
-    await new Promise(r=>setTimeout(r,650));
+    await new Promise(r=>setTimeout(r,820));
     if(!penActive||mySesi!=sesi)return;
 
     // Check shootout end condition
